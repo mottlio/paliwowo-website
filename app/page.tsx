@@ -364,8 +364,37 @@ function Navbar({
           </div>
         </a>
 
-        <div className="flex items-center gap-3">
-          <LangDropdown lang={lang} setLang={setLang} />
+        <div className="flex items-start gap-3 sm:items-center">
+          <div className="flex flex-col items-end gap-2 sm:flex-row sm:items-center sm:gap-3">
+            <div className="order-1 sm:order-2">
+              <LangDropdown lang={lang} setLang={setLang} />
+            </div>
+
+            <div className="order-2 flex items-center gap-2 sm:order-1" aria-label="Social media links">
+              <a
+                href="https://x.com/PaliwowoApp"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Follow paliwowo on X"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-[var(--blue-500)]/40 bg-[var(--blue-700)]/50 text-[var(--white)] transition-all duration-150 hover:-translate-y-0.5 hover:border-[var(--blue-500)]/70 hover:text-[var(--yellow-500)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--yellow-500)]"
+              >
+                <svg viewBox="0 0 24 24" className="h-4 w-4 fill-current" aria-hidden="true" focusable="false">
+                  <path d="M18.9 2H22l-6.77 7.73L23.2 22h-6.25l-4.9-7.03L5.96 22H2.85l7.24-8.27L.8 2h6.4l4.43 6.36L18.9 2Zm-1.1 18h1.73L6.26 3.89H4.4L17.8 20Z" />
+                </svg>
+              </a>
+              <a
+                href="https://www.instagram.com/paliwowopl/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Follow paliwowo on Instagram"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-[var(--blue-500)]/40 bg-[var(--blue-700)]/50 text-[var(--white)] transition-all duration-150 hover:-translate-y-0.5 hover:border-[var(--blue-500)]/70 hover:text-[var(--yellow-500)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--yellow-500)]"
+              >
+                <svg viewBox="0 0 24 24" className="h-4 w-4 fill-current" aria-hidden="true" focusable="false">
+                  <path d="M7.5 2h9A5.5 5.5 0 0 1 22 7.5v9a5.5 5.5 0 0 1-5.5 5.5h-9A5.5 5.5 0 0 1 2 16.5v-9A5.5 5.5 0 0 1 7.5 2Zm0 2A3.5 3.5 0 0 0 4 7.5v9A3.5 3.5 0 0 0 7.5 20h9a3.5 3.5 0 0 0 3.5-3.5v-9A3.5 3.5 0 0 0 16.5 4h-9Zm10.75 1.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z" />
+                </svg>
+              </a>
+            </div>
+          </div>
 
           <div className="hidden items-center gap-2 sm:flex">
             {(['App Store', 'Google Play'] as const).map((s) => (
