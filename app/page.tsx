@@ -6,6 +6,7 @@ import screenshot1 from '@/assets/screenshot_1.PNG';
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 const SUPPORTED_LANGS = ['pl', 'en', 'ua', 'ru', 'ge'] as const;
+const TESTFLIGHT_URL = 'https://testflight.apple.com/join/z2481uSC';
 type Lang = (typeof SUPPORTED_LANGS)[number];
 
 const isLang = (value: unknown): value is Lang =>
@@ -397,17 +398,21 @@ function Navbar({
           </div>
 
           <div className="hidden items-center gap-2 sm:flex">
-            {(['App Store', 'Google Play'] as const).map((s) => (
-              <button
-                key={s}
-                disabled
-                aria-disabled="true"
-                className="cursor-not-allowed rounded-xl border border-[var(--blue-500)]/40 bg-[var(--blue-700)]/40 px-3 py-1.5 text-xs font-medium text-[var(--blue-300)] opacity-60"
-              >
-                {s}
-                {s === 'Google Play' && ` (${t.soonSuffix})`}
-              </button>
-            ))}
+            <a
+              href={TESTFLIGHT_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-xl bg-[var(--yellow-500)] px-3 py-1.5 text-xs font-bold text-[var(--blue-900)] transition-all duration-150 hover:bg-[var(--yellow-300)]"
+            >
+              App Store (Beta)
+            </a>
+            <button
+              disabled
+              aria-disabled="true"
+              className="cursor-not-allowed rounded-xl border border-[var(--blue-500)]/40 bg-[var(--blue-700)]/40 px-3 py-1.5 text-xs font-medium text-[var(--blue-300)] opacity-60"
+            >
+              Google Play ({t.soonSuffix})
+            </button>
           </div>
         </div>
       </div>
@@ -511,10 +516,12 @@ function Hero({ t }: { t: Translations }) {
           <p className="text-sm font-semibold text-[var(--yellow-300)]">{t.heroTrust}</p>
           <div className="flex flex-wrap gap-3">
             <a
-              href="#cta"
+              href={TESTFLIGHT_URL}
+              target="_blank"
+              rel="noopener noreferrer"
               className="rounded-2xl bg-[var(--yellow-500)] px-6 py-3 text-sm font-bold text-[var(--blue-900)] transition-all duration-150 hover:bg-[var(--yellow-300)] active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--yellow-500)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--blue-900)]"
             >
-              {t.heroCta1}
+              App Store (Beta)
             </a>
             <a
               href="#how"
@@ -731,16 +738,21 @@ function FinalCTA({
         )}
         <p className="mt-4 text-xs text-[var(--blue-300)]">{t.ctaPrivacy}</p>
         <div className="mt-10 flex justify-center gap-3">
-          {(['App Store', 'Google Play'] as const).map((s) => (
-            <button
-              key={s}
-              disabled
-              aria-disabled="true"
-              className="cursor-not-allowed rounded-2xl border border-[var(--blue-500)]/40 bg-[var(--blue-900)]/60 px-5 py-2.5 text-sm font-medium text-[var(--blue-300)] opacity-60"
-            >
-              {s} ({t.soonSuffix})
-            </button>
-          ))}
+          <a
+            href={TESTFLIGHT_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="rounded-2xl bg-[var(--yellow-500)] px-5 py-2.5 text-sm font-bold text-[var(--blue-900)] transition-all duration-150 hover:bg-[var(--yellow-300)]"
+          >
+            App Store (Beta)
+          </a>
+          <button
+            disabled
+            aria-disabled="true"
+            className="cursor-not-allowed rounded-2xl border border-[var(--blue-500)]/40 bg-[var(--blue-900)]/60 px-5 py-2.5 text-sm font-medium text-[var(--blue-300)] opacity-60"
+          >
+            Google Play ({t.soonSuffix})
+          </button>
         </div>
       </div>
     </section>
